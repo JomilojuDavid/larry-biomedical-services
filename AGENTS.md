@@ -1,3 +1,7 @@
+
+## Architecture
+- Keep the app on its existing TanStack Start and file-based routing architecture; use route modules and shared layout instead of introducing a second router or app shell.
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
