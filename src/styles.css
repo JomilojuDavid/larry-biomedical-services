@@ -300,6 +300,11 @@
   color: var(--brand-blue);
 }
 
+.site-nav-links a.nav-cta,
+.site-nav-links a.nav-cta:hover {
+  color: oklch(0.99 0.004 235);
+}
+
 .button-link {
   display: inline-flex;
   min-height: 50px;
