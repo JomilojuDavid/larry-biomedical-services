@@ -529,10 +529,10 @@ function HomePage() {
             <div className="footer-col" id="footer-contact">
               <h2>Contact</h2>
               <ul className="footer-placeholders">
-                <li>Telephone: [to be provided]</li>
-                <li>Email: [to be provided]</li>
-                <li>Office address: [to be provided]</li>
-                <li>Business hours: [to be provided]</li>
+                <li>Telephone: +234 910 157 8502</li>
+                <li>Email: info@larrybiomedical.com,ng</li>
+                <li>Office address: 2 Egbeda Bus Stop, Egbeda - Idimu Road, Lagos, Nigeria</li>
+                <li>Business hours: Weekdays: 9:00 AM - 5:00 PM</li>
               </ul>
               <p className="footer-placeholder-note">Official contact details will be added when supplied by LARRY Biomedical Engineering Services.</p>
             </div>
