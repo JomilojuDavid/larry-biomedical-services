@@ -1,23 +1,19 @@
-import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Activity,
   ArrowRight,
-  ArrowUp,
   ArrowUpRight,
   BadgeCheck,
   Building2,
   ClipboardCheck,
   FlaskConical,
   HeartPulse,
-  Menu,
   Microscope,
   MonitorCog,
   Settings2,
   ShieldCheck,
   Stethoscope,
   Wrench,
-  X,
   type LucideIcon,
 } from "lucide-react";
 
@@ -26,6 +22,8 @@ import engineerHero from "../assets/biomedical-engineer-hero.jpg";
 import calibrationBench from "../assets/calibration-bench.jpg";
 import diagnosticLab from "../assets/diagnostic-lab.jpg";
 import hospitalEquipment from "../assets/hospital-equipment.jpg";
+import { SiteFooter } from "../components/SiteFooter";
+import { SiteHeader } from "../components/SiteHeader";
 
 type IconItem = {
   icon: LucideIcon;
@@ -182,14 +180,6 @@ const processSteps = [
   },
 ];
 
-const navigation = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Industries", href: "#industries" },
-  { label: "Equipment", href: "#equipment" },
-  { label: "Our Process", href: "#process" },
-];
-
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -213,10 +203,6 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
-
   return (
     <div className="larry-site" id="top">
       <div className="site-topline">
@@ -229,41 +215,7 @@ function HomePage() {
         </div>
       </div>
 
-      <header className="site-header">
-        <div className="site-wrap site-nav-inner">
-          <a className="brand-lockup" href="#top" onClick={closeMenu} aria-label="LARRY Biomedical Engineering Services, home">
-            <span className="brand-word">LARRY</span>
-            <span className="brand-divider" aria-hidden="true" />
-            <span className="brand-subtitle">Biomedical<br />Engineering Services</span>
-          </a>
-
-          <button
-            className="menu-toggle"
-            type="button"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="site-nav-menu"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
-
-          <nav
-            id="site-nav-menu"
-            className={`site-nav-links${menuOpen ? " is-open" : ""}`}
-            aria-label="Main navigation"
-          >
-            {navigation.map((item) => (
-              <a key={item.href} href={item.href} onClick={closeMenu}>
-                {item.label}
-              </a>
-            ))}
-            <a className="button-link button-link-dark nav-cta" href="#contact" onClick={closeMenu}>
-              Request a Service <ArrowUpRight aria-hidden="true" />
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="hero-section" aria-labelledby="hero-title">
@@ -495,54 +447,7 @@ function HomePage() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="site-wrap">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <a className="brand-lockup" href="#top" aria-label="LARRY Biomedical Engineering Services, back to top">
-                <span className="brand-word">LARRY</span>
-                <span className="brand-divider" aria-hidden="true" />
-                <span className="brand-subtitle">Biomedical<br />Engineering Services</span>
-              </a>
-              <p className="footer-brand-copy">
-                Professional biomedical engineering support for medical, laboratory and
-                aesthetic equipment.
-              </p>
-              <strong className="footer-tagline">Reliable Equipment. Quality Engineering. Better Healthcare.</strong>
-            </div>
-            <div className="footer-col">
-              <h2>Explore</h2>
-              <ul className="footer-links">
-                {navigation.map((item) => <li key={item.href}><a href={item.href}>{item.label}</a></li>)}
-                <li><a href="#contact">Contact</a></li>
-              </ul>
-            </div>
-            <div className="footer-col">
-              <h2>Services</h2>
-              <ul className="footer-links">
-                <li><a href="#services">Installation & commissioning</a></li>
-                <li><a href="#services">Maintenance & repair</a></li>
-                <li><a href="#services">Calibration & testing</a></li>
-                <li><a href="#services">Technical consultancy</a></li>
-              </ul>
-            </div>
-            <div className="footer-col" id="footer-contact">
-              <h2>Contact</h2>
-              <ul className="footer-placeholders">
-                <li>Telephone: +234 910 157 8502</li>
-                <li>Email: info@larrybiomedical.com,ng</li>
-                <li>Office address: 2 Egbeda Bus Stop, Egbeda - Idimu Road, Lagos, Nigeria</li>
-                <li>Business hours: Weekdays: 9:00 AM - 5:00 PM</li>
-              </ul>
-              <p className="footer-placeholder-note">Official contact details will be added when supplied by LARRY Biomedical Engineering Services.</p>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} LARRY Biomedical Engineering Services.</span>
-            <a className="back-to-top" href="#top">Back to top <ArrowUp aria-hidden="true" /></a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

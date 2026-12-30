@@ -260,6 +260,13 @@
   text-decoration: none;
 }
 
+.brand-logo {
+  width: 178px;
+  height: 58px;
+  object-fit: contain;
+  object-position: left center;
+}
+
 .brand-word {
   font-family: "Manrope", "Inter", sans-serif;
   font-size: 1.55rem;
@@ -1365,6 +1372,11 @@
 
   .brand-lockup {
     gap: 0.65rem;
+  }
+
+  .brand-logo {
+    width: 150px;
+    height: 50px;
   }
 
   .brand-subtitle {
