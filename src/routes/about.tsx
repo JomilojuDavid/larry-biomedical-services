@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { PageLayout } from "../components/PageLayout";
+import calibrationBench from "../assets/calibration-bench.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [{ title: "About | LARRY Biomedical Engineering Services" }] }),
@@ -12,32 +13,39 @@ function AboutPage() {
   return (
     <PageLayout>
       <section className="section-pad">
-        <div className="site-wrap max-w-4xl">
-          <p className="section-index">About LARRY</p>
-          <h1 className="section-title">Your Trusted Partner in Biomedical Engineering</h1>
-          <p className="mt-6 text-lg leading-8 text-[var(--brand-muted)]">
-            LARRY Biomedical Engineering Services delivers professional, reliable and cost-effective
-            technical solutions for medical, laboratory and aesthetic equipment.
-          </p>
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
-            <div>
-              <h2 className="text-2xl font-semibold text-[var(--brand-navy)]">Our purpose</h2>
-              <p className="mt-3 leading-7 text-[var(--brand-muted)]">
-                We help healthcare facilities maintain equipment performance, accuracy and safety through
-                practical engineering services and dedicated technical support.
-              </p>
-            </div>
-            <div>
-              <h2 className="text-2xl font-semibold text-[var(--brand-navy)]">Our approach</h2>
-              <p className="mt-3 leading-7 text-[var(--brand-muted)]">
-                Every service begins by understanding the equipment, the reported issue and the needs of
-                the facility before an appropriate technical response is planned.
-              </p>
+        <div className="site-wrap about-grid">
+          <div className="about-photo-wrap">
+            <img
+              className="about-photo"
+              src={calibrationBench}
+              alt="Biomedical equipment prepared for technical inspection and calibration"
+              width={1792}
+              height={1008}
+              loading="lazy"
+            />
+            <div className="about-photo-note">
+              <span>Engineering support</span>
+              <strong>For the technology healthcare depends on</strong>
             </div>
           </div>
-          <Link className="button-link button-link-dark mt-10" to="/services">
-            Explore our services <ArrowRight aria-hidden="true" />
-          </Link>
+          <div className="about-copy">
+            <p className="section-index">01 / About LARRY</p>
+            <h1 className="section-title">Your Trusted Partner in Biomedical Engineering</h1>
+            <p>
+              LARRY Biomedical Engineering Services delivers professional, reliable and
+              cost-effective technical solutions for medical, laboratory and aesthetic equipment.
+            </p>
+            <p>
+              We help healthcare facilities maintain equipment performance, accuracy and safety
+              through practical engineering services and dedicated technical support.
+            </p>
+            <div className="about-tagline">
+              Reliable Equipment. Quality Engineering. Better Healthcare.
+            </div>
+            <Link className="button-link button-link-dark" to="/services">
+              Explore our services <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
     </PageLayout>

@@ -1,16 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  Activity,
+  ClipboardCheck,
+  FlaskConical,
+  HeartPulse,
+  MonitorCog,
+  Settings2,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
 
 import { PageLayout } from "../components/PageLayout";
 
-const equipment = [
-  "Patient Monitoring Equipment",
-  "Laboratory Equipment",
-  "Diagnostic Equipment",
-  "Medical Imaging Equipment",
-  "Life-Support Equipment",
-  "Therapeutic Equipment",
-  "Surgical & Clinical Equipment",
-  "Spa & Aesthetic Equipment",
+const equipment: { icon: LucideIcon; title: string }[] = [
+  { icon: HeartPulse, title: "Patient Monitoring Equipment" },
+  { icon: FlaskConical, title: "Laboratory Equipment" },
+  { icon: Activity, title: "Diagnostic Equipment" },
+  { icon: MonitorCog, title: "Medical Imaging Equipment" },
+  { icon: ShieldCheck, title: "Life-Support Equipment" },
+  { icon: Settings2, title: "Therapeutic Equipment" },
+  { icon: ClipboardCheck, title: "Surgical & Clinical Equipment" },
+  { icon: HeartPulse, title: "Spa & Aesthetic Equipment" },
 ];
 
 export const Route = createFileRoute("/equipment")({
@@ -29,8 +39,11 @@ function EquipmentPage() {
             Service availability depends on equipment type, model and technical assessment.
           </p>
           <div className="equipment-grid mt-10">
-            {equipment.map((item) => (
-              <div className="equipment-item" key={item}><span>{item}</span></div>
+            {equipment.map(({ icon: Icon, title }) => (
+              <div className="equipment-item" key={title}>
+                <Icon aria-hidden="true" />
+                <span>{title}</span>
+              </div>
             ))}
           </div>
         </div>

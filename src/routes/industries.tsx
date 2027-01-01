@@ -1,14 +1,48 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PageLayout } from "../components/PageLayout";
+import aestheticEquipment from "../assets/aesthetic-equipment.jpg";
+import calibrationBench from "../assets/calibration-bench.jpg";
+import diagnosticLab from "../assets/diagnostic-lab.jpg";
+import hospitalEquipment from "../assets/hospital-equipment.jpg";
 
 const industries = [
-  "Hospitals & Healthcare Facilities",
-  "Diagnostic & Medical Laboratories",
-  "Specialist Clinics",
-  "Medical & Diagnostic Centres",
-  "Spa & Aesthetic Facilities",
-  "Healthcare Institutions",
+  {
+    title: "Hospitals & Healthcare Facilities",
+    description: "Biomedical engineering support for healthcare equipment and facility needs.",
+    image: hospitalEquipment,
+    alt: "Medical equipment in a modern hospital environment",
+  },
+  {
+    title: "Diagnostic & Medical Laboratories",
+    description: "Technical support for laboratory and diagnostic equipment.",
+    image: diagnosticLab,
+    alt: "Diagnostic laboratory equipment",
+  },
+  {
+    title: "Specialist Clinics",
+    description: "Equipment servicing support tailored to specialist clinical settings.",
+    image: calibrationBench,
+    alt: "Biomedical equipment being inspected on a service bench",
+  },
+  {
+    title: "Medical & Diagnostic Centres",
+    description: "Maintenance and technical support for diagnostic environments.",
+    image: diagnosticLab,
+    alt: "Precision equipment in a diagnostic laboratory",
+  },
+  {
+    title: "Spa & Aesthetic Facilities",
+    description: "Servicing support for aesthetic and therapeutic equipment.",
+    image: aestheticEquipment,
+    alt: "Aesthetic treatment equipment in a clean professional setting",
+  },
+  {
+    title: "Healthcare Institutions",
+    description: "Technical consultancy and equipment support for healthcare organisations.",
+    image: hospitalEquipment,
+    alt: "Healthcare equipment in a clinical environment",
+  },
 ];
 
 export const Route = createFileRoute("/industries")({
@@ -23,14 +57,22 @@ function IndustriesPage() {
         <div className="site-wrap">
           <p className="section-index">Industries</p>
           <h1 className="section-title">Supporting Healthcare Across Multiple Sectors</h1>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="industries-grid mt-10">
             {industries.map((industry, index) => (
-              <article className="rounded-xl border border-[var(--brand-line)] p-6" key={industry}>
-                <span className="section-index">Sector 0{index + 1}</span>
-                <h2 className="mt-4 text-xl font-semibold text-[var(--brand-navy)]">{industry}</h2>
-                <p className="mt-3 leading-7 text-[var(--brand-muted)]">
-                  Biomedical engineering and equipment support tailored to the organisation's technical environment.
-                </p>
+              <article className="industry-card" key={industry.title}>
+                <img
+                  className="industry-image"
+                  src={industry.image}
+                  alt={industry.alt}
+                  width={1792}
+                  height={1008}
+                  loading="lazy"
+                />
+                <div className="industry-content">
+                  <span>Sector 0{index + 1}</span>
+                  <h2>{industry.title}</h2>
+                  <p>{industry.description}</p>
+                </div>
               </article>
             ))}
           </div>

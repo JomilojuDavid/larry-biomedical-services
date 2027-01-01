@@ -7,10 +7,34 @@ import diagnosticLab from "../assets/diagnostic-lab.jpg";
 import hospitalEquipment from "../assets/hospital-equipment.jpg";
 
 const projects = [
-  { name: "Placeholder Project 1", date: "Date to be supplied", location: "Location to be supplied", image: hospitalEquipment, alt: "Existing site image used as a project placeholder" },
-  { name: "Placeholder Project 2", date: "Date to be supplied", location: "Location to be supplied", image: diagnosticLab, alt: "Existing site image used as a project placeholder" },
-  { name: "Placeholder Project 3", date: "Date to be supplied", location: "Location to be supplied", image: calibrationBench, alt: "Existing site image used as a project placeholder" },
-  { name: "Placeholder Project 4", date: "Date to be supplied", location: "Location to be supplied", image: aestheticEquipment, alt: "Existing site image used as a project placeholder" },
+  {
+    name: "Placeholder Project 1",
+    date: "Date to be supplied",
+    location: "Location to be supplied",
+    image: hospitalEquipment,
+    alt: "Existing site image used as a project placeholder",
+  },
+  {
+    name: "Placeholder Project 2",
+    date: "Date to be supplied",
+    location: "Location to be supplied",
+    image: diagnosticLab,
+    alt: "Existing site image used as a project placeholder",
+  },
+  {
+    name: "Placeholder Project 3",
+    date: "Date to be supplied",
+    location: "Location to be supplied",
+    image: calibrationBench,
+    alt: "Existing site image used as a project placeholder",
+  },
+  {
+    name: "Placeholder Project 4",
+    date: "Date to be supplied",
+    location: "Location to be supplied",
+    image: aestheticEquipment,
+    alt: "Existing site image used as a project placeholder",
+  },
 ];
 
 export const Route = createFileRoute("/projects")({
@@ -29,16 +53,23 @@ function ProjectsPage() {
             Existing website images are shown as placeholders. Replace each project name, date,
             location and picture with confirmed past-work details when supplied.
           </p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {projects.map((project) => (
-              <article className="overflow-hidden rounded-xl border border-[var(--brand-line)] bg-white" key={project.name}>
-                <img className="h-64 w-full object-cover" src={project.image} alt={project.alt} width={1792} height={1008} loading="lazy" />
-                <div className="p-6">
-                  <h2 className="text-2xl font-semibold text-[var(--brand-navy)]">{project.name}</h2>
-                  <dl className="mt-5 grid gap-3 text-sm">
-                    <div><dt className="font-semibold text-[var(--brand-navy)]">Date</dt><dd className="text-[var(--brand-muted)]">{project.date}</dd></div>
-                    <div><dt className="font-semibold text-[var(--brand-navy)]">Location</dt><dd className="text-[var(--brand-muted)]">{project.location}</dd></div>
-                  </dl>
+          <div className="industries-grid mt-10">
+            {projects.map((project, index) => (
+              <article className="industry-card" key={project.name}>
+                <img
+                  className="industry-image"
+                  src={project.image}
+                  alt={project.alt}
+                  width={1792}
+                  height={1008}
+                  loading="lazy"
+                />
+                <div className="industry-content">
+                  <span>Project 0{index + 1}</span>
+                  <h2>{project.name}</h2>
+                  <p>
+                    {project.date} · {project.location}
+                  </p>
                 </div>
               </article>
             ))}
